@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pearl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether — Intelligence for Tomorrow</title>
+  <meta name="description" content="A futuristic AI spatial platform featuring autonomous reasoning, neural world models, and a live interactive inference studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Atmospheric Light Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Floating Translucent Spatial Navigation -->
+  <header class="spatial-nav-wrap">
+    <nav class="spatial-nav glass-pill" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-link" aria-label="Aether Home">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-name">aether</span>
+        <span class="live-status-tag">
+          <span class="pulse-dot"></span>
+          LIVE
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero">Orbit</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#live-lab">Live Lab</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#manifesto">Philosophy</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle glass-icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Toggle Pearl / Obsidian mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="theme-label" id="theme-label">Pearl</span>
+        </button>
+
+        <a href="#access" class="nav-cta magnetic-btn">
+          <span>Request Access</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 12L12 4M5.5 4H12v6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-btn glass-icon-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Glass Drawer -->
+    <div class="mobile-drawer glass-panel" id="mobile-drawer" hidden>
+      <a href="#hero" class="mobile-link">Orbit</a>
+      <a href="#systems" class="mobile-link">Systems</a>
+      <a href="#live-lab" class="mobile-link">Live Lab</a>
+      <a href="#architecture" class="mobile-link">Architecture</a>
+      <a href="#manifesto" class="mobile-link">Philosophy</a>
+      <a href="#access" class="mobile-link highlight">Request Access ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO & FLOATING GLOSSY SPHERES -->
+    <section id="hero" class="hero-section container">
+      <div class="hero-copy reveal-group">
+        <div class="eyebrow-pill glass-pill">
+          <span class="pulse-dot"></span>
+          <span>INTELLIGENCE FOR TOMORROW &middot; V4.2 NEURAL ENGINE</span>
+        </div>
+
+        <h1 class="hero-title">
+          Intelligence,<br />
+          <span class="gradient-ink">sculpted in light.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Aether is a spatial AI research lab building autonomous reasoning cores,
+          photonic world models, and fluid agentic interfaces for what comes next.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#live-lab" class="primary-pill-btn magnetic-btn">
+            <span>Launch Live Engine</span>
+            <span class="btn-kbd">LIVE</span>
+          </a>
+          <a href="#systems" class="secondary-pill-btn glass-pill magnetic-btn">
+            <span>Explore Spheres</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-value" data-count="14" data-suffix="ms">14ms</span>
+            <span class="metric-label">Mean Edge Latency</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="2.4" data-suffix="M">2.4M</span>
+            <span class="metric-label">Spatial Context Window</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value" data-count="99.94" data-suffix="%">99.94%</span>
+            <span class="metric-label">Verified Alignment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Glossy 3D Spheres Stage -->
+      <div class="hero-orbit-wrap">
+        <div class="hero-orbit-stage" id="hero-orbit-stage" aria-label="Interactive AI System Spheres">
+          <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
+          <!-- Spheres injected / hydrated cleanly by app.js for crisp physics + click-to-expand -->
+        </div>
+        <div class="orbit-caption glass-pill">
+          <span class="mono-tag">INTERACTIVE</span>
+          <span>Hover to refract light &middot; Click any glossy sphere to open system study</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MULTI-DIRECTIONAL HORIZONTAL SPATIAL TRACK -->
+    <section id="systems" class="systems-section">
+      <div class="container section-header-row reveal-on-scroll">
+        <div>
+          <span class="section-kicker mono-tag">01 // SELECTED SYSTEMS</span>
+          <h2 class="section-title">Six autonomous spheres.</h2>
+        </div>
+
+        <div class="track-controls">
+          <span class="track-counter mono-tag" id="track-counter">01 / 06</span>
+          <div class="track-btn-group">
+            <button type="button" class="glass-icon-btn track-arrow" id="track-prev" aria-label="Previous AI systems">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="glass-icon-btn track-arrow" id="track-next" aria-label="Next AI systems">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Spatial Carousel / Track -->
+      <div class="horizontal-track-viewport" id="systems-track" tabindex="0" aria-label="Horizontal AI systems showcase">
+        <div class="horizontal-track-inner" id="systems-track-inner">
+          <!-- Populated dynamically from the unified SYSTEMS catalog in app.js -->
+        </div>
+      </div>
+
+      <div class="container track-progress-wrap">
+        <div class="track-progress-bar">
+          <div class="track-progress-fill" id="track-progress-fill"></div>
+        </div>
+        <span class="mono-tag track-hint">DRAG OR SCROLL SIDEWAYS &rarr;</span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE INTERACTIVE AI NEURAL PLAYGROUND -->
+    <section id="live-lab" class="lab-section container">
+      <div class="section-header-row reveal-on-scroll">
+        <div>
+          <span class="section-kicker mono-tag">02 // LIVE INFERENCE STUDIO</span>
+          <h2 class="section-title">Test the live neural core.</h2>
+        </div>
+        <div class="lab-status-pill glass-pill">
+          <span class="pulse-dot"></span>
+          <span class="mono-tag" id="lab-engine-status">CLUSTER READY &middot; US-WEST-PHOTON</span>
+        </div>
+      </div>
+
+      <div class="lab-shell glass-panel reveal-on-scroll">
+        <!-- Studio Toolbar -->
+        <div class="lab-toolbar">
+          <div class="model-selector" id="lab-model-selector" role="tablist" aria-label="Select AI Sphere Model">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="lab-sliders">
+            <label class="slider-control">
+              <span class="mono-tag">DEPTH <strong id="depth-val">3</strong></span>
+              <input type="range" id="depth-slider" min="1" max="5" value="3" />
+            </label>
+            <label class="slider-control">
+              <span class="mono-tag">ENTROPY <strong id="temp-val">0.42</strong></span>
+              <input type="range" id="temp-slider" min="0.1" max="1.0" step="0.02" value="0.42" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Dual Pane Workspace -->
+        <div class="lab-grid">
+          <!-- Left: Real-Time Neural Topology Canvas & Telemetry -->
+          <div class="lab-visualizer-pane">
+            <div class="canvas-frame">
+              <canvas id="neural-canvas" aria-label="Real-time neural topology visualization"></canvas>
+              <div class="canvas-overlay-hud">
+                <span class="mono-tag" id="hud-active-model">MODEL // AETHER CORE V4</span>
+                <span class="mono-tag" id="hud-phase">PHASE: STANDBY</span>
+              </div>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="mono-tag">THROUGHPUT</span>
+                <strong id="tel-tps">184 tok/s</strong>
+              </div>
+              <div class="telemetry-cell">
+                <span class="mono-tag">LATENCY</span>
+                <strong id="tel-lat">14.2 ms</strong>
+              </div>
+              <div class="telemetry-cell">
+                <span class="mono-tag">CONFIDENCE</span>
+                <strong id="tel-conf">99.4%</strong>
+              </div>
+              <div class="telemetry-cell">
+                <span class="mono-tag">ACTIVE NODES</span>
+                <strong id="tel-nodes">4,096</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Prompt Console & Live Streaming Output -->
+          <div class="lab-console-pane">
+            <div class="preset-chips" id="preset-chips">
+              <button type="button" class="chip-btn glass-pill" data-prompt="Architect an autonomous zero-carbon orbital habitat grid">Orbital Grid</button>
+              <button type="button" class="chip-btn glass-pill" data-prompt="Simulate real-time multi-agent swarm consensus under packet loss">Agent Swarm</button>
+              <button type="button" class="chip-btn glass-pill" data-prompt="Synthesize a folding protein lattice for cryogenic enzyme stability">Bio-Fold Lattice</button>
+              <button type="button" class="chip-btn glass-pill" data-prompt="Generate a spatial glass UI protocol for zero-latency HUDs">Spatial UI Spec</button>
+            </div>
+
+            <div class="console-stream" id="console-stream" aria-live="polite">
+              <div class="stream-welcome">
+                <span class="mono-tag">SYSTEM INITIALIZED</span>
+                <p>Select a preset directive or enter any prompt below to stream live spatial reasoning, token metrics, and synchronized neural topology firing.</p>
+              </div>
+            </div>
+
+            <form class="console-input-bar" id="console-form">
+              <input
+                type="text"
+                id="console-input"
+                placeholder="Ask Aether Core anything — e.g. Design a photonic memory router..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="primary-pill-btn send-btn" id="console-submit">
+                <span>Run</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRANSLUCENT ARCHITECTURE BENTO -->
+    <section id="architecture" class="architecture-section container">
+      <div class="section-header-row reveal-on-scroll">
+        <div>
+          <span class="section-kicker mono-tag">03 // SPATIAL ARCHITECTURE</span>
+          <h2 class="section-title">Built for fluid cognition.</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card glass-panel reveal-on-scroll">
+          <div class="bento-visual waveform-visual" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <span class="mono-tag">01 / PHOTONIC RUNTIME</span>
+          <h3>Sub-20ms Edge Synthesis</h3>
+          <p>Speculative optical routing predicts token paths three layers ahead, eliminating perceptible latency across spatial canvases.</p>
+        </article>
+
+        <article class="bento-card glass-panel reveal-on-scroll">
+          <div class="bento-visual lattice-visual" aria-hidden="true">
+            <div class="lattice-dot"></div>
+            <div class="lattice-ring"></div>
+            <div class="lattice-ring outer"></div>
+          </div>
+          <span class="mono-tag">02 / MEMORY GRAPH</span>
+          <h3>Persistent World State</h3>
+          <p>Continuously compresses multimodal sensory history into a lossless holographic vector space spanning millions of tokens.</p>
+        </article>
+
+        <article class="bento-card glass-panel reveal-on-scroll">
+          <div class="bento-visual shield-visual" aria-hidden="true">
+            <div class="shield-core"></div>
+          </div>
+          <span class="mono-tag">03 / ALIGNMENT</span>
+          <h3>Zero-Knowledge Verification</h3>
+          <p>Every autonomous decision emits a cryptographic proof of boundary compliance prior to real-world execution.</p>
+        </article>
+
+        <article class="bento-card bento-wide glass-panel reveal-on-scroll">
+          <div class="bento-wide-inner">
+            <div>
+              <span class="mono-tag">04 / MULTI-AGENT CHOREOGRAPHY</span>
+              <h3>Swarms that reason together cleanly.</h3>
+              <p>Specialized spheres negotiate constraints in shared latent space, resolving conflicts before a single action leaves the sandbox.</p>
+            </div>
+            <div class="agent-feed" aria-hidden="true">
+              <div class="feed-line"><span class="mono-tag">CORE</span> &rarr; Verifying geometric envelope [0.8ms]</div>
+              <div class="feed-line"><span class="mono-tag">VISION</span> &rarr; Depth field locked at 120Hz</div>
+              <div class="feed-line"><span class="mono-tag">PRISM</span> &rarr; Safety invariant #41 confirmed</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDITORIAL PHILOSOPHY -->
+    <section id="manifesto" class="manifesto-section container">
+      <div class="manifesto-inner reveal-on-scroll">
+        <span class="section-kicker mono-tag">04 // MANIFESTO</span>
+        <blockquote class="manifesto-quote">
+          Future intelligence won’t live inside rigid chat boxes. It will feel like
+          <span class="quote-em">ambient light and living glass</span> — quiet when you think,
+          instant when you act, and transparent in every decision.
+        </blockquote>
+
+        <div class="manifesto-meta">
+          <div class="meta-col">
+            <span class="mono-tag">RESEARCH ETHOS</span>
+            <p>Founded by systems engineers, spatial designers, and alignment theorists shaping calm post-screen computation.</p>
+          </div>
+          <div class="meta-col">
+            <span class="mono-tag">LIVE DEPLOYMENT</span>
+            <p>Available across WebGPU browsers, spatial headsets, and dedicated photonic edge clusters worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ACCESS PORTAL & MINIMAL FOOTER -->
+    <section id="access" class="access-section container">
+      <div class="access-portal glass-panel reveal-on-scroll">
+        <div class="portal-sphere-accent" id="portal-sphere-accent" aria-hidden="true"></div>
+        <span class="mono-tag">05 // EARLY ACCESS PORTAL</span>
+        <h2>Step into tomorrow’s compute.</h2>
+        <p>Reserve an API workspace or schedule an architecture briefing with the Aether research team.</p>
+
+        <form class="access-form" id="access-form">
+          <input type="email" id="access-email" placeholder="founder@future.ai" required aria-label="Email address" />
+          <button type="submit" class="primary-pill-btn magnetic-btn">
+            <span>Initialize Key</span>
+          </button>
+        </form>
+        <p class="access-feedback mono-tag" id="access-feedback" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-left">
+      <span class="brand-name">aether</span>
+      <span class="mono-tag">&copy; 2026 AETHER LABS &middot; INTELLIGENCE FOR TOMORROW</span>
+    </div>
+    <div class="footer-links">
+      <a href="#systems">Systems</a>
+      <a href="#live-lab">Live Studio</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#manifesto">Manifesto</a>
+      <span class="status-badge mono-tag"><span class="pulse-dot"></span> ALL SYSTEMS OPERATIONAL</span>
+    </div>
+  </footer>
+
+  <!-- SMOOTH ANIMATED CASE-STUDY TRANSITION OVERLAY -->
+  <div class="case-modal-backdrop" id="case-modal-backdrop" hidden>
+    <article class="case-modal glass-panel" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close glass-icon-btn" id="modal-close" aria-label="Close case study">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal-layout">
+        <div class="modal-sphere-stage">
+          <div class="modal-sphere-holder" id="modal-sphere-holder"></div>
+          <div class="modal-kpis" id="modal-kpis"></div>
+        </div>
+
+        <div class="modal-body">
+          <span class="mono-tag" id="modal-tag">SPHERE 01</span>
+          <h2 id="modal-title">Aether Core v4</h2>
+          <p class="modal-lead" id="modal-lead"></p>
+
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="modal-tab active" data-tab="overview">Overview</button>
+            <button type="button" class="modal-tab" data-tab="layers">Neural Layers</button>
+            <button type="button" class="modal-tab" data-tab="benchmarks">Benchmarks</button>
+          </div>
+
+          <div class="modal-tab-content" id="modal-tab-content"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="primary-pill-btn magnetic-btn" id="modal-launch-lab">
+              <span>Run in Live Studio</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="secondary-pill-btn glass-pill" id="modal-next-sphere">
+              <span>Next Sphere &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
