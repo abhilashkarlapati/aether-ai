@@ -36,6 +36,16 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="glass-icon-btn share-nav-btn" id="share-qr-btn" aria-label="Share live website and QR code" title="Share link &amp; QR code">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h2M21 14v2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="share-label">Share</span>
+        </button>
+
         <button type="button" class="theme-toggle glass-icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Toggle Pearl / Obsidian mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4.5" />
@@ -69,6 +79,7 @@
       <a href="#live-lab" class="mobile-link">Live Lab</a>
       <a href="#architecture" class="mobile-link">Architecture</a>
       <a href="#manifesto" class="mobile-link">Philosophy</a>
+      <button type="button" class="mobile-link mobile-share-btn" id="mobile-share-btn">Share Link &amp; QR</button>
       <a href="#access" class="mobile-link highlight">Request Access ↗</a>
     </div>
   </header>
@@ -391,6 +402,7 @@
       <a href="#live-lab">Live Studio</a>
       <a href="#architecture">Architecture</a>
       <a href="#manifesto">Manifesto</a>
+      <button type="button" class="footer-share-link" id="footer-share-btn">Share QR</button>
       <span class="status-badge mono-tag"><span class="pulse-dot"></span> ALL SYSTEMS OPERATIONAL</span>
     </div>
   </footer>
@@ -435,6 +447,42 @@
             </button>
           </div>
         </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- SHARE LINK & QR CODE OVERLAY -->
+  <div class="case-modal-backdrop" id="share-modal-backdrop" hidden>
+    <article class="share-modal glass-panel" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <button type="button" class="modal-close glass-icon-btn" id="share-modal-close" aria-label="Close share dialog">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <span class="mono-tag">LIVE DEPLOYMENT // SHARE</span>
+      <h2 id="share-modal-title">Scan or copy live link.</h2>
+
+      <div class="share-switch" role="tablist" aria-label="Choose live deployment link">
+        <button type="button" class="modal-tab active" id="share-tab-vercel" data-host="vercel">Vercel Link</button>
+        <button type="button" class="modal-tab" id="share-tab-gh" data-host="gh">GitHub Pages</button>
+      </div>
+
+      <div class="share-qr-frame">
+        <img id="share-qr-img" src="aether-ai-vercel-qr.svg" alt="Scannable QR code for Aether AI live website" width="208" height="208" />
+      </div>
+
+      <a id="share-url-link" class="share-url-link mono-tag" href="https://aether-ai-dusky.vercel.app/" target="_blank" rel="noopener noreferrer">
+        https://aether-ai-dusky.vercel.app/
+      </a>
+
+      <div class="share-actions">
+        <button type="button" class="primary-pill-btn magnetic-btn" id="share-copy-btn">
+          <span>Copy Link</span>
+        </button>
+        <a class="secondary-pill-btn glass-pill" id="share-download-btn" href="aether-ai-vercel-qr.png" download="aether-ai-vercel-qr.png">
+          <span>Download QR PNG</span>
+        </a>
       </div>
     </article>
   </div>

@@ -1122,6 +1122,100 @@
     });
   }
 
+  function initShareModal() {
+    const backdrop = document.getElementById("share-modal-backdrop");
+    const closeBtn = document.getElementById("share-modal-close");
+    const openBtns = [
+      document.getElementById("share-qr-btn"),
+      document.getElementById("mobile-share-btn"),
+      document.getElementById("footer-share-btn")
+    ].filter(Boolean);
+
+    const tabVercel = document.getElementById("share-tab-vercel");
+    const tabGh = document.getElementById("share-tab-gh");
+    const qrImg = document.getElementById("share-qr-img");
+    const urlLink = document.getElementById("share-url-link");
+    const copyBtn = document.getElementById("share-copy-btn");
+    const dlBtn = document.getElementById("share-download-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+
+    const hosts = {
+      vercel: {
+        url: "https://aether-ai-dusky.vercel.app/",
+        svg: "aether-ai-vercel-qr.svg",
+        png: "aether-ai-vercel-qr.png"
+      },
+      gh: {
+        url: "https://abhilashkarlapati.github.io/aether-ai/",
+        svg: "aether-ai-qr.svg",
+        png: "aether-ai-qr.png"
+      }
+    };
+
+    let activeHost = window.location.hostname.includes("github.io") ? "gh" : "vercel";
+
+    function renderHost(key) {
+      activeHost = key;
+      const cfg = hosts[key];
+      qrImg.src = cfg.svg;
+      urlLink.href = cfg.url;
+      urlLink.textContent = cfg.url;
+      dlBtn.href = cfg.png;
+      dlBtn.setAttribute("download", cfg.png);
+      tabVercel.classList.toggle("active", key === "vercel");
+      tabGh.classList.toggle("active", key === "gh");
+    }
+
+    function openShare() {
+      renderHost(activeHost);
+      if (mobileDrawer && !mobileDrawer.hasAttribute("hidden")) {
+        mobileDrawer.setAttribute("hidden", "");
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+      backdrop.removeAttribute("hidden");
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(() => backdrop.classList.add("is-visible"));
+    }
+
+    function closeShare() {
+      backdrop.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
+      setTimeout(() => backdrop.setAttribute("hidden", ""), 320);
+    }
+
+    openBtns.forEach((b) => b.addEventListener("click", openShare));
+    closeBtn.addEventListener("click", closeShare);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeShare();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hasAttribute("hidden")) closeShare();
+    });
+
+    tabVercel.addEventListener("click", () => renderHost("vercel"));
+    tabGh.addEventListener("click", () => renderHost("gh"));
+
+    copyBtn.addEventListener("click", async () => {
+      const targetUrl = hosts[activeHost].url;
+      try {
+        await navigator.clipboard.writeText(targetUrl);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = targetUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const labelEl = copyBtn.querySelector("span");
+      if (labelEl) {
+        labelEl.textContent = "Copied!";
+        setTimeout(() => { labelEl.textContent = "Copy Link"; }, 1800);
+      }
+    });
+  }
+
   /* ========================================================================
      Bootstrap
      ======================================================================== */
@@ -1137,6 +1231,7 @@
     initLiveLab();
     initScrollEffects();
     initAccessPortal();
+    initShareModal();
     startSphereCanvasLoop();
   });
 })();
